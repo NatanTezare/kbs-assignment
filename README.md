@@ -1,67 +1,84 @@
-LOAN APPROVAL ADVISOR KNOWLEDGE BASED SYSTEM
+# 💰 Loan Approval Advisor — Knowledge-Based Expert System
 
-PROBLEM BEING SOLVED
-The manual evaluation of loan applications is time consuming and prone to human error or inconsistent policy enforcement. This system automates the preliminary screening of applicants by encoding institutional lending guidelines into a structured rule based expert system. It evaluates identity validity, credit history tiering, income stability, debt structures, and risk mitigation elements to output an immediate automated lending recommendation.
+🚀 **APT 3020: Reasoning and Inferencing — Quiz 1** United States International University-Africa  
 
-FACTS USED BY THE SYSTEM
-The knowledge base utilizes 15 distinct structural facts:
+---
 
-age_over_18: Applicant is an adult
+## 🎯 Problem Statement
+The manual evaluation of traditional credit and loan applications is inherently time-consuming, bottlenecked by operational constraints, and highly susceptible to human error or inconsistent policy enforcement. 
 
-has_valid_id: Government issued identification present
+This project implements an automated, deterministic **Knowledge-Based System (KBS)** designed to streamline financial screening. By encoding formal institutional underwriting rules into a programmatic expert system, this application ingests applicant profile metrics (identity validity, credit tiers, income indicators, debt-to-income overhead, and risk mitigators), executes multi-step forward-chaining inference, logs full logical justifications via an explanation facility, and delivers an immediate lending recommendation.
 
-credit_excellent_720_plus: Premium credit score tier
+---
 
-credit_fair_600_to_719: Standard credit score tier
+## 🗺️ Knowledge Representation: Semantic Network
+The structural relationships, multi-step logical transitions, and paths from base user inputs to final decision spaces are fully mapped in the system diagram below:
 
-credit_poor_below_600: Subprime credit score tier
+📌 **System Architecture Map:** ![Semantic Network](diagrams/semantic_network.png)
 
-income_over_100k: High earning capacity
+---
 
-income_below_50k: Restricted earning capacity
+## 📋 Facts Inventory
+The system maintains a repository of **15 discrete base facts** split across demographic identifiers, credit history metrics, income tiers, and leverage ratios:
 
-is_employed: Active employment verification
+| Fact Identifier | Description |
+| :--- | :--- |
+| `age_over_18` | Applicant is an adult of legal age |
+| `has_valid_id` | Government-issued national identification is verified |
+| `credit_excellent_720_plus` | Applicant sits in the premium prime credit score tier |
+| `credit_fair_600_to_719` | Applicant sits in the standard near-prime credit tier |
+| `credit_poor_below_600` | Applicant sits in the high-risk subprime credit tier |
+| `income_over_100k` | Applicant possesses a premium tier earning capacity |
+| `income_below_50k` | Applicant possesses a highly restricted earning capacity |
+| `is_employed` | Active primary employment verification confirmed |
+| `is_unemployed` | No verifiable primary active employment source |
+| `dti_below_30` | Favorable debt-to-income margin (low debt overhead) |
+| `dti_above_50` | Critical debt-to-income margin (hazardous leverage) |
+| `has_bankruptcy` | Historical record of legal financial insolvency within 5 years |
+| `has_collateral` | High-value physical asset pledged as credit security |
+| `has_eligible_cosigner` | Legally binding third-party financial guarantor present |
+| `is_existing_customer` | Established internal banking history in positive standing |
 
-is_unemployed: No active primary employment
+---
 
-dti_below_30: Favorable debt to income ratio
+## ⚙️ Rules Engine Configuration
+The knowledge base links primitive inputs to production classifications using **15 explicit conditional rules** to support complex risk induction:
 
-dti_above_50: Hazardous debt to income ratio
+* **Identity & Onboarding:**
+    * **Rule 1:** `IF` `age_over_18` AND `has_valid_id` `THEN` `validated_identity`
+    * **Rule 2:** `IF` `is_existing_customer` `THEN` `loyalty_status`
+* **Income & Debt Profiling:**
+    * **Rule 3:** `IF` `is_employed` AND `income_over_100k` `THEN` `strong_income`
+    * **Rule 4:** `IF` `is_unemployed` `THEN` `weak_income`
+    * **Rule 5:** `IF` `income_below_50k` `THEN` `weak_income`
+    * **Rule 6:** `IF` `dti_below_30` `THEN` `good_dti`
+    * **Rule 7:** `IF` `dti_above_50` `THEN` `bad_dti`
+* **Intermediate Structural Inferences:**
+    * **Rule 8:** `IF` `strong_income` AND `good_dti` `THEN` `low_financial_risk`
+    * **Rule 9:** `IF` `weak_income` `THEN` `high_financial_risk`
+    * **Rule 10:** `IF` `bad_dti` `THEN` `high_financial_risk`
+* **Risk Mitigation Fallbacks:**
+    * **Rule 11:** `IF` `has_collateral` `THEN` `mitigated_risk`
+    * **Rule 12:** `IF` `has_eligible_cosigner` `THEN` `mitigated_risk`
+* **Lending Conclusions:**
+    * **Rule 13:** `IF` `validated_identity` AND `credit_excellent_720_plus` AND `low_financial_risk` `THEN` `CONCLUSION: Approve Loan`
+    * **Rule 14:** `IF` `validated_identity` AND `credit_poor_below_600` AND `mitigated_risk` `THEN` `CONCLUSION: Require Co-Signer/Collateral`
+    * **Rule 15:** `IF` `high_financial_risk` AND `has_bankruptcy` `THEN` `CONCLUSION: Deny Loan`
 
-has_bankruptcy: Record of financial insolvency
+---
 
-has_collateral: Verifiable assets offered as security
+## 🧠 Inference Engine Mechanics
+The execution engine employs a data-driven **Forward Chaining** approach to deduce decisions dynamically:
+1.  **State Ingestion:** The console prompts the client to assert state values, populating a `known_facts` cache.
+2.  **Iterative Cycle Resolution:** The engine performs continuous validation sweeps across the rules catalog. If all conditions in a rule's `IF` clause match the cache, the rule fires.
+3.  **Fact Injection:** Newly inferred states (like `low_financial_risk`) are added back to the active cache, enabling **multi-step reasoning** paths to satisfy downstream dependencies.
+4.  **Termination & Trace:** The engine halts processing safely when a cycle finishes with zero new facts discovered, outputting the complete chronological evaluation execution trace via the **Explanation Facility**.
 
-has_eligible_cosigner: Guarantor present
+---
 
-is_existing_customer: Active internal banking history
+## 🕹️ Executing the System
 
-RULES ENCODED IN THE SYSTEM
-The system contains 15 explicit rules split into logical tiers:
-Rule 1: Identity verification check
-Rule 2: Existing customer loyalty tracking
-Rule 3: High income tier classification
-Rule 4: Unemployment financial constraint logging
-Rule 5: Low income tier classification
-Rule 6: Low debt overhead evaluation
-Rule 7: High debt overhead evaluation
-Rule 8: Low financial risk state induction
-Rule 9: Income based high financial risk induction
-Rule 10: Debt based high financial risk induction
-Rule 11: Asset based risk mitigation tracking
-Rule 12: Guarantor based risk mitigation tracking
-Rule 13: Standard approval criteria evaluation
-Rule 14: Co-signer requirement criteria evaluation
-Rule 15: Outright rejection criteria evaluation
+To run the interactive prompt session, execute the control module from your command shell within the workspace path:
 
-HOW INFERENCE WORKS
-The system uses a Forward Chaining inference methodology to implement data driven reasoning. The execution engine works in multiple cycles:
-First, it ingests raw boolean states from the user interface and adds them to a known facts database.
-Second, it enters a continuous evaluation loop. It scans the knowledge base for rules whose conditions are entirely satisfied by the current facts database.
-Third, when a rule fires, its conclusion is injected back into the facts database as a new fact. This allows for multi-step reasoning, where intermediate statuses like low financial risk or high financial risk are established before triggering the final loan conclusions.
-The process halts automatically when an iteration completes without discovering any new information.
-
-HOW TO RUN THE SYSTEM
-To execute the interactive loan expert advisor system, verify you are inside the project root folder and execute the script using your python interpreter via the terminal:
-
+```bash
 python main.py
